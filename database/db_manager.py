@@ -1,0 +1,140 @@
+import psycopg2
+
+
+def connect_db(
+    dbname="uni_db", user="postgres", password="postgres", host="localhost", port=5444
+):
+    return psycopg2.connect(
+        f"dbname={dbname} user={user} password={password} host={host} port={port}"
+    )
+
+
+def init_db():
+    conn = connect_db()
+    try:
+        with conn, conn.cursor() as cursor:
+            cursor.execute(
+                """
+                CREATE TABLE IF NOT EXISTS devices (
+                    id TEXT PRIMARY KEY,
+                    name TEXT,
+                    status TEXT,
+                    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                )
+                """
+            )
+            cursor.execute(
+                """
+                CREATE TABLE IF NOT EXISTS records (
+                    id SERIAL PRIMARY KEY,
+                    device_id TEXT,
+                    humidity TEXT,
+                    temperature TEXT,
+                    pressure TEXT,
+                    timestamp TEXT
+                )
+                """
+            )
+    finally:
+        conn.close()
+
+
+def get_device_by_id(device_id):
+    conn = connect_db()
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute("SELECT * FROM devices WHERE id = %s", (device_id,))
+            device = cursor.fetchone()
+            return device
+    finally:
+        conn.close()
+
+
+def get_devices():
+    conn = connect_db()
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute("SELECT * FROM devices")
+            devices = cursor.fetchall()
+            return devices
+    finally:
+        conn.close()
+
+
+def create_device(device_id, name, status):
+    conn = connect_db()
+    try:
+        with conn, conn.cursor() as cursor:
+            cursor.execute(
+                "INSERT INTO devices (id, name, status) VALUES (%s, %s, %s)",
+                (device_id, name, status),
+            )
+    finally:
+        conn.close()
+
+
+def update_device(device_id, name, status):
+    conn = connect_db()
+    try:
+        with conn, conn.cursor() as cursor:
+            cursor.execute(
+                "UPDATE devices SET name = %s, status = %s WHERE id = %s",
+                (name, status, device_id),
+            )
+    finally:
+        conn.close()
+
+
+def delete_device(device_id):
+    conn = connect_db()
+    try:
+        with conn, conn.cursor() as cursor:
+            cursor.execute("DELETE FROM devices WHERE id = %s", (device_id,))
+    finally:
+        conn.close()
+
+
+def get_record_by_id(record_id):
+    conn = connect_db()
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute("SELECT * FROM records WHERE id = %s", (record_id,))
+            record = cursor.fetchone()
+            return record
+    finally:
+        conn.close()
+
+
+def get_records():
+    conn = connect_db()
+    try:
+        with conn.cursor() as cursor:
+            cursor.execute("SELECT * FROM records")
+            records = cursor.fetchall()
+            return records
+    finally:
+        conn.close()
+
+
+def create_record(device_id, humidity, temperature, pressure):
+    conn = connect_db()
+    try:
+        with conn, conn.cursor() as cursor:
+            cursor.execute(
+                "INSERT INTO records (device_id, humidity, temperature, pressure) VALUES (%s, %s, %s, %s)",
+                (device_id, humidity, temperature, pressure),
+            )
+    finally:
+        conn.close()
+
+
+def create_records(records):
+    conn = connect_db()
+    try:
+        with conn, conn.cursor() as cursor:
+            cursor.executemany(
+                "INSERT INTO records (device_id, humidity, temperature, pressure) VALUES (%s, %s, %s, %s)",
+                records,
+            )
+    finally:
+        conn.close()

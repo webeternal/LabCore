@@ -10,6 +10,12 @@ class Record:
         self.temperature = temperature
         self.pressure = pressure
 
+    def get_id(self):
+        return self.__id
+
+    def get_device_id(self):
+        return self.__device_id
+
     def create_record(self):
         init_db()
         create_record(

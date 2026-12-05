@@ -1,3 +1,6 @@
+from database import create_record, get_record_by_id, init_db
+
+
 class Record:
     def __init__(self, id, device_id, timestamp, humidity, temperature, pressure):
         self.__id = id
@@ -8,7 +11,15 @@ class Record:
         self.pressure = pressure
 
     def create_record(self):
-        pass  # TODO: INSERT DB FUNCTION
+        init_db()
+        create_record(
+            self.__id,
+            self.__device_id,
+            self.humidity,
+            self.temperature,
+            self.pressure,
+            self.timestamp,
+        )
 
     def get_record(self):
-        pass  # TODO: INSERT DB FUNCTION
+        return get_record_by_id(self.__id)

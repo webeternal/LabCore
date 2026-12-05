@@ -2,7 +2,7 @@ import psycopg2
 
 
 def connect_db(
-    dbname="uni_db", user="postgres", password="postgres", host="localhost", port=5444
+    dbname="lab_db", user="IASBS", password="iasbs1234", host="localhost", port=5432
 ):
     return psycopg2.connect(
         f"dbname={dbname} user={user} password={password} host={host} port={port}"
@@ -19,6 +19,7 @@ def init_db():
                     id TEXT PRIMARY KEY,
                     name TEXT,
                     status TEXT,
+                    location TEXT,
                     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
                 )
                 """
@@ -26,7 +27,7 @@ def init_db():
             cursor.execute(
                 """
                 CREATE TABLE IF NOT EXISTS records (
-                    id SERIAL PRIMARY KEY,
+                    id TEXT PRIMARY KEY,
                     device_id TEXT,
                     humidity TEXT,
                     temperature TEXT,
@@ -61,25 +62,25 @@ def get_devices():
         conn.close()
 
 
-def create_device(device_id, name, status):
+def create_device(device_id, name, status, location, created_at):
     conn = connect_db()
     try:
         with conn, conn.cursor() as cursor:
             cursor.execute(
-                "INSERT INTO devices (id, name, status) VALUES (%s, %s, %s)",
-                (device_id, name, status),
+                "INSERT INTO devices (id, name, status, location, created_at) VALUES (%s, %s, %s, %s, %s)",
+                (device_id, name, status, location, created_at),
             )
     finally:
         conn.close()
 
 
-def update_device(device_id, name, status):
+def update_device(device_id, name, status, location):
     conn = connect_db()
     try:
         with conn, conn.cursor() as cursor:
             cursor.execute(
-                "UPDATE devices SET name = %s, status = %s WHERE id = %s",
-                (name, status, device_id),
+                "UPDATE devices SET name = %s, status = %s, location = %s WHERE id = %s",
+                (name, status, location, device_id),
             )
     finally:
         conn.close()
@@ -116,13 +117,13 @@ def get_records():
         conn.close()
 
 
-def create_record(device_id, humidity, temperature, pressure):
+def create_record(id, device_id, humidity, temperature, pressure, timestamp):
     conn = connect_db()
     try:
         with conn, conn.cursor() as cursor:
             cursor.execute(
-                "INSERT INTO records (device_id, humidity, temperature, pressure) VALUES (%s, %s, %s, %s)",
-                (device_id, humidity, temperature, pressure),
+                "INSERT INTO records (id, device_id, humidity, temperature, pressure, timestamp) VALUES (%s, %s, %s, %s, %s, %s)",
+                (id, device_id, humidity, temperature, pressure, timestamp),
             )
     finally:
         conn.close()

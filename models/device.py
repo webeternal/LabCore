@@ -1,5 +1,7 @@
 from abc import ABC, abstractmethod
 
+from database import create_device, delete_device, init_db, update_device
+
 
 class Device(ABC):
     def __init__(self, id, name, created_at):
@@ -18,10 +20,6 @@ class Device(ABC):
 
     def get_created_at(self):
         return self.__created_at
-
-    @abstractmethod
-    def get_devices(self):
-        pass
 
     @abstractmethod
     def create_device(self):
@@ -44,22 +42,27 @@ class LabSensorDevice(Device):
         super().__init__(id, name, created_at)
         self.location = location
         self.status = status
-        
-        
-    def get_devices(self):
-        pass #TODO: INSERT DB FUNCTION
 
-    
     def create_device(self):
-        pass #TODO: INSERT DB FUNCTION
+        init_db()
+        create_device(
+            self.get_id(),
+            self.get_name(),
+            self.status,
+            self.location,
+            self.get_created_at(),
+        )
 
-    
     def update_device(self):
-        pass #TODO: INSERT DB FUNCTION
+        update_device(
+            self.get_id(),
+            self.get_name(),
+            self.status,
+            self.location,
+        )
 
-    
     def delete_device(self):
-        pass #TODO: INSERT DB FUNCTION
+        delete_device(self.get_id())
 
     def display_sensor_device_info(self):
         return f"{self.__location} - {self.__status}"

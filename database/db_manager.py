@@ -27,7 +27,7 @@ def init_db():
             cursor.execute(
                 """
                 CREATE TABLE IF NOT EXISTS records (
-                    id SERIAL PRIMARY KEY,
+                    id TEXT PRIMARY KEY,
                     device_id TEXT,
                     humidity TEXT,
                     temperature TEXT,
@@ -117,13 +117,13 @@ def get_records():
         conn.close()
 
 
-def create_record(device_id, humidity, temperature, pressure):
+def create_record(id, device_id, humidity, temperature, pressure, timestamp):
     conn = connect_db()
     try:
         with conn, conn.cursor() as cursor:
             cursor.execute(
-                "INSERT INTO records (device_id, humidity, temperature, pressure) VALUES (%s, %s, %s, %s)",
-                (device_id, humidity, temperature, pressure),
+                "INSERT INTO records (id, device_id, humidity, temperature, pressure, timestamp) VALUES (%s, %s, %s, %s, %s, %s)",
+                (id, device_id, humidity, temperature, pressure, timestamp),
             )
     finally:
         conn.close()

@@ -65,7 +65,7 @@ class LabSensorDevice(Device):
         delete_device(self.get_id())
 
     def display_sensor_device_info(self):
-        return f"{self.__location} - {self.__status}"
+        return f"{self.location} - {self.status}"
 
     @classmethod
     def lab_info(cls):

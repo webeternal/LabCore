@@ -22,4 +22,4 @@ class Record:
         )
 
     def get_record(self):
-        get_record_by_id(self.__id)
+        return get_record_by_id(self.__id)

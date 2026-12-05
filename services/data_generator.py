@@ -59,7 +59,7 @@ def data_generator():
         chance = random.randint(10, 25) / 100
 
         for device_id in [device1.get_id(), device2.get_id(), device3.get_id()]:
-            for _ in range(66):
+            for _ in range(67):
                 rand_num = random.random()
                 if rand_num < chance and random.randint(1, 3) == 1:
                     new_record = Record(
@@ -105,7 +105,7 @@ def data_generator():
                     )
                     new_record.create_record()
 
-        print("200 records created successfully!")
+        print("200+ records created successfully!")
 
     except (ValueError, TypeError) as err:
         print("Error in Data Generation:", err)

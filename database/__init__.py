@@ -4,6 +4,7 @@ from .db_manager import (
     delete_device,
     get_devices,
     get_record_by_id,
+    get_records,
     init_db,
     update_device,
 )
@@ -14,6 +15,7 @@ __all__ = [
     "delete_device",
     "get_devices",
     "get_record_by_id",
+    "get_records",
     "init_db",
     "update_device",
 ]

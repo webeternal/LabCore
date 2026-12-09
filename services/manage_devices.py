@@ -105,7 +105,11 @@ def delete_device():
             chosen_device = devices[int(chosen_device_index) - 1]
 
             device = LabSensorDevice(
-                chosen_device[0], chosen_device[1], chosen_device[4], chosen_device[3], chosen_device[2]
+                chosen_device[0],
+                chosen_device[1],
+                chosen_device[4],
+                chosen_device[3],
+                chosen_device[2],
             )
 
             device.delete_device()
@@ -116,3 +120,27 @@ def delete_device():
 
         except ValueError as ve:
             print("Value Error:", ve)
+
+
+def view_devices():
+    try:
+        devices = get_devices()
+
+        if not devices:
+            raise ValueError("No devices found. Please add more!")
+
+        for index, dev in enumerate(devices):
+            labDevice = LabSensorDevice(
+                dev[0],
+                dev[1],
+                dev[4],
+                dev[3],
+                dev[2],
+            )
+
+            print(
+                f"{index + 1}.ID: {labDevice.get_id()} | Name: {labDevice.get_name()} | Status: {labDevice.status} | Location: {labDevice.location} | Created At: {labDevice.get_created_at().strftime('%Y-%m-%d %H:%M:%S.%f')}"
+            )
+
+    except ValueError as ve:
+        print("Value Error:", ve)

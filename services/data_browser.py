@@ -5,12 +5,11 @@ from models import Record
 def data_browser():
     while True:
         try:
-            print("1.View all record")
-            print("2.Search for records")
-            print("3.Go back")
-            user_action = input(
-                "Which action would you like to do (Enter a number form the list): "
-            ).strip()
+            print("Search & View")
+            print("1. View all record")
+            print("2. Search for records")
+            print("3. Go back")
+            user_action = input("Enter a number from Search & View List: ").strip()
 
             if user_action != "1" and user_action != "2" and user_action != "3":
                 raise ValueError("Please enter a num")
@@ -39,7 +38,7 @@ def data_browser():
                     .strip()
                     .lower()
                 )
-                
+
                 if user_input == "":
                     raise ValueError("Please enter a search query!")
 

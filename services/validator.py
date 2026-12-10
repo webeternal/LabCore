@@ -8,12 +8,17 @@ VALID_RANGES = {
     "pressure": (800.0, 1200.0),    # hPa
 }
 
+COLUMNS = ["id", "device_id", "humidity", "temperature", "pressure", "timestamp"]
+
 
 def validate_data():
-    df = pd.DataFrame(get_records())
-    if df.empty:
+    records = get_records()
+    if not records:
+        empty_df = pd.DataFrame(columns=COLUMNS)
         empty_summary = {"total": 0, "valid": 0, "invalid": 0, "invalid_pct": 0.0}
-        return df, df, empty_summary
+        return empty_df, empty_df, empty_summary
+
+    df = pd.DataFrame(records, columns=COLUMNS)
 
     err_reasons = []
     for _, row in df.iterrows():

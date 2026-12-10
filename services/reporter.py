@@ -1,4 +1,4 @@
-import datetime
+from datetime import datetime
 
 from database.db_manager import get_devices
 from services.analyzer import statistical_analysis
@@ -47,3 +47,5 @@ def export_report(file_path="lab_report.txt"):
 
     with open(file_path, "w") as f:
         f.write("\n".join(lines))
+
+    return file_path

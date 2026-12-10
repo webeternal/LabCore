@@ -1,12 +1,16 @@
 from services import (
     add_device,
-    delete_device,
-    update_device,
-    view_devices,
     add_record,
-    data_generator,
     csv_importer,
     data_browser,
+    data_generator,
+    delete_device,
+    evaluate_devices,
+    export_report,
+    statistical_analysis,
+    update_device,
+    validate_data,
+    view_devices,
 )
 
 
@@ -62,6 +66,102 @@ def generate_data():
             print("Please enter a number from the list")
 
 
+def data_validation():
+    _, invalid_df, summary = validate_data()
+
+    print("**Data Validation**")
+    print(f"Total Records   : {summary['total']}")
+    print(f"Valid Records   : {summary['valid']}")
+    print(f"Invalid Records : {summary['invalid']} ({summary['invalid_pct']}%)")
+    print("1. Show Invalid Records & Reasons")
+    print("2. Go Back")
+
+    while True:
+        try:
+            user_input = input("Enter a number from Data Validation list: ").strip()
+
+            if user_input == "1":
+                if invalid_df.empty:
+                    print("No invalid records found.")
+                else:
+                    print(
+                        invalid_df[
+                            ["id", "device_id", "timestamp", "error_reason"]
+                        ].to_string(index=False)
+                    )
+            elif user_input == "2":
+                break
+            else:
+                raise ValueError()
+
+        except ValueError:
+            print("Please enter a number from the list!")
+
+
+def statistical_analysis_menu():
+    print("**Statistical Analysis**")
+    print("1. All Devices")
+    print("2. Specific Device")
+    print("3. Go Back")
+
+    while True:
+        try:
+            user_input = input(
+                "Enter a number from Statistical Analysis list: "
+            ).strip()
+
+            if user_input == "1":
+                stats_df = statistical_analysis()
+                if stats_df.empty:
+                    print("No valid data available for statistical analysis.")
+                else:
+                    print(stats_df.to_string())
+            elif user_input == "2":
+                dev_id = input("Enter Device ID: ").strip()
+                if not dev_id:
+                    print("Device ID cannot be empty!")
+                    continue
+                stats_df = statistical_analysis(dev_id)
+                if stats_df.empty:
+                    print(f"No valid data available for device '{dev_id}'.")
+                else:
+                    print(stats_df.to_string())
+            elif user_input == "3":
+                break
+            else:
+                raise ValueError()
+
+        except ValueError:
+            print("Please enter a number from the list!")
+
+
+def device_evaluation():
+    print("**Device Evaluation**")
+    eval_df, best, worst = evaluate_devices()
+
+    if eval_df.empty:
+        print("No records available to evaluate devices.")
+        return
+
+    print(eval_df.to_string(index=False))
+    print(f"Best Performing Device  : {best}")
+    print(f"Worst Performing Device : {worst}")
+
+
+def export_report_menu():
+    print("**Export Report**")
+    path = (
+        input("Enter output filename (default: lab_report.txt): ").strip()
+        or "lab_report.txt"
+    )
+
+    try:
+        saved_path = export_report(path)
+        print(f"Report saved to '{saved_path}'.")
+    except OSError as e:
+        print(f"Failed to export report: {e}")
+
+
 def menu():
     while True:
         print("===Welcome to LabCore===")
@@ -87,13 +187,13 @@ def menu():
             elif user_input == "4":
                 data_browser()
             elif user_input == "5":
-                pass
+                data_validation()
             elif user_input == "6":
-                pass
+                statistical_analysis_menu()
             elif user_input == "7":
-                pass
+                device_evaluation()
             elif user_input == "8":
-                pass
+                export_report_menu()
             elif user_input == "9":
                 print("End of program!")
                 break

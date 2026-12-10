@@ -32,20 +32,25 @@ def export_report(file_path="lab_report.txt"):
         lines.append("")
 
     lines.append("3. Statistical Analysis")
-    lines.append(stats_df.to_string(index=False))
+    if not stats_df.empty:
+        lines.append(stats_df.to_string())
+    else:
+        lines.append("No valid data available for statistical analysis.")
     lines.append("")
 
     lines.append("4. Device Evaluation")
     if not eval_df.empty:
         lines.append(eval_df.to_string(index=False))
         lines.append(f"Best Device: {best_device}")
-        lines.append(f"Worst Device: {worst_device}")
+        lines.append(
+            f"Worst Device: {worst_device if worst_device is not None else 'N/A (only one device)'}"
+        )
         lines.append("")
     else:
         lines.append("No device evaluation data available.")
         lines.append("")
 
-    with open(file_path, "w") as f:
+    with open(file_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
     return file_path

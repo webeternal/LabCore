@@ -1,3 +1,5 @@
+from psycopg2 import Error as PsycopgError
+
 from services import (
     add_device,
     add_record,
@@ -145,7 +147,10 @@ def device_evaluation():
 
     print(eval_df.to_string(index=False))
     print(f"Best Performing Device  : {best}")
-    print(f"Worst Performing Device : {worst}")
+    print(
+        "Worst Performing Device : "
+        f"{worst if worst is not None else 'N/A (only one device)'}"
+    )
 
 
 def export_report_menu():
@@ -163,42 +168,48 @@ def export_report_menu():
 
 
 def menu():
-    while True:
-        print("===Welcome to LabCore===")
-        print("1. Device Management")
-        print("2. Generate Data")
-        print("3. Import Data")
-        print("4. View & Search Data")
-        print("5. Data Validation")
-        print("6. Statistical Analysis")
-        print("7. Device Evaluation")
-        print("8. Export Report")
-        print("9. Exit")
+    try:
+        while True:
+            print("===Welcome to LabCore===")
+            print("1. Device Management")
+            print("2. Generate Data")
+            print("3. Import Data")
+            print("4. View & Search Data")
+            print("5. Data Validation")
+            print("6. Statistical Analysis")
+            print("7. Device Evaluation")
+            print("8. Export Report")
+            print("9. Exit")
 
-        try:
-            user_input = input("Enter a number from the list: ").strip()
+            try:
+                user_input = input("Enter a number from the list: ").strip()
 
-            if user_input == "1":
-                device_management()
-            elif user_input == "2":
-                generate_data()
-            elif user_input == "3":
-                csv_importer()
-            elif user_input == "4":
-                data_browser()
-            elif user_input == "5":
-                data_validation()
-            elif user_input == "6":
-                statistical_analysis_menu()
-            elif user_input == "7":
-                device_evaluation()
-            elif user_input == "8":
-                export_report_menu()
-            elif user_input == "9":
-                print("End of program!")
-                break
-            else:
-                raise ValueError()
+                if user_input == "1":
+                    device_management()
+                elif user_input == "2":
+                    generate_data()
+                elif user_input == "3":
+                    csv_importer()
+                elif user_input == "4":
+                    data_browser()
+                elif user_input == "5":
+                    data_validation()
+                elif user_input == "6":
+                    statistical_analysis_menu()
+                elif user_input == "7":
+                    device_evaluation()
+                elif user_input == "8":
+                    export_report_menu()
+                elif user_input == "9":
+                    print("End of program!")
+                    break
+                else:
+                    raise ValueError()
+            except ValueError:
+                print("Please Enter a number from the list")
 
-        except ValueError:
-            print("Please Enter a number from the list")
+    except PsycopgError as error:
+        print(f"\nDatabase error: {error}")
+        print("Check that PostgreSQL is running and the PG* connection settings are correct.")
+    except KeyboardInterrupt:
+        print("\nExiting LabCore.")

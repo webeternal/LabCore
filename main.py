@@ -1,4 +1,11 @@
+from database import init_db
 from ui import menu
 
-if __name__ == "__main__":
+
+def main():
+    init_db()
     menu()
+    
+
+if __name__ == "__main__":
+    main()

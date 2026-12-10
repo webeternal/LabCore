@@ -11,19 +11,24 @@ def add_record():
             devices = get_devices()
 
             if not devices or len(devices) < 3:
-                raise ValueError(
+                print(
                     "Not enough devices. You must have at least 3 devices. Please add more!"
                 )
+                return
 
             print("Which device would you like to add a record for:")
             indexes = []
             for index, device in enumerate(devices):
                 indexes.append(index)
                 print(f"{index + 1}.Name: {device[1]}, ID: {device[0]}")
+            print(f"{len(indexes) + 1}.Go back")
 
             chosen_device_index = input(
                 "Type the number for the device from the list: "
             ).strip()
+            
+            if chosen_device_index == str(len(indexes) + 1):
+                break
 
             if (int(chosen_device_index) - 1) not in indexes:
                 raise ValueError("Please enter a valid number from the list")
@@ -37,7 +42,7 @@ def add_record():
             ).strip()
             humidity = input("Enter humidity (%): ").strip()
             temperature = input("Enter temperature (°C): ").strip()
-            pressure = input("Enter pressure (bar): ").strip()
+            pressure = input("Enter pressure (hPa): ").strip()
 
             datetime.fromisoformat(timestamp)
 

@@ -134,7 +134,7 @@ def create_records(records):
     try:
         with conn, conn.cursor() as cursor:
             cursor.executemany(
-                "INSERT INTO records (device_id, humidity, temperature, pressure) VALUES (%s, %s, %s, %s)",
+                "INSERT INTO records (id, device_id, humidity, temperature, pressure, timestamp) VALUES (%s, %s, %s, %s, %s, %s)",
                 records,
             )
     finally:

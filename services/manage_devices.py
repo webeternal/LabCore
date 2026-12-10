@@ -8,9 +8,15 @@ from models.device import LabSensorDevice
 def add_device():
     while True:
         try:
-            name = input("Enter device name: ").strip()
-            status = input("Enter device status: ").strip()
-            location = input("Enter device location: ").strip()
+            name = input("Enter device name (print 0 to go back): ").strip()
+            if name == "0":
+                break
+            status = input("Enter device status (print 0 to go back): ").strip()
+            if status == "0":
+                break
+            location = input("Enter device location (print 0 to go back): ").strip()
+            if location == "0":
+                break
 
             if not name or not status or not location:
                 raise ValueError("Please fill all the inputs!")
@@ -36,17 +42,22 @@ def update_device():
             devices = get_devices()
 
             if not devices:
-                raise ValueError("No devices found. Please add more!")
+                print("No devices found. Please add more!")
+                return
 
             print("Which device would you like to edit:")
             indexes = []
             for index, device in enumerate(devices):
                 indexes.append(index)
                 print(f"{index + 1}.Name: {device[1]}, ID: {device[0]}")
+            print(f"{len(indexes) + 1}.Go back")
 
             chosen_device_index = input(
                 "Type the number for the device from the list: "
             ).strip()
+
+            if chosen_device_index == str(len(indexes) + 1):
+                break
 
             if (int(chosen_device_index) - 1) not in indexes:
                 raise ValueError("Please enter a valid number from the list")
@@ -79,6 +90,7 @@ def update_device():
 
         except ValueError as ve:
             print("Value Error:", ve)
+            break
 
 
 def delete_device():
@@ -87,17 +99,22 @@ def delete_device():
             devices = get_devices()
 
             if not devices:
-                raise ValueError("No devices found. Please add more!")
+                print("No devices found. Please add more!")
+                return
 
             print("Which device would you like to remove:")
             indexes = []
             for index, device in enumerate(devices):
                 indexes.append(index)
                 print(f"{index + 1}.Name: {device[1]}, ID: {device[0]}")
+            print(f"{len(indexes) + 1}.Go back")
 
             chosen_device_index = input(
                 "Type the number for the device from the list: "
             ).strip()
+
+            if chosen_device_index == str(len(indexes) + 1):
+                break
 
             if (int(chosen_device_index) - 1) not in indexes:
                 raise ValueError("Please enter a valid number from the list")

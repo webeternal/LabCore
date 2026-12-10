@@ -8,7 +8,14 @@ from models import Record
 def csv_importer():
     while True:
         try:
-            filename = input("Please enter the file name you want to import: ").strip()
+            filename = input("Please enter the file name you want to import (print 0 to go back): ").strip()
+            
+            if filename == "0":
+                break
+            
+            if not filename:
+                raise ValueError("Empty filename is not acceptable!")
+            
             csv_path = Path(__file__).resolve().parent / f"../data/{filename}"
 
             with open(csv_path, "r", newline="") as file:
@@ -26,11 +33,10 @@ def csv_importer():
                 if not file_titles:
                     raise ValueError("File does not have the required columns!")
 
-                for index, title in enumerate(titles):
-                    if title != file_titles[index]:
-                        raise ValueError(
-                            "File structure does not match (device_id, timestamp, humidity, temperature, pressure) columns!"
-                        )
+                if titles != file_titles:
+                    raise ValueError(
+                        "File structure does not match (device_id, timestamp, humidity, temperature, pressure) columns!"
+                    )
 
                 for row in reader:
                     if not row:

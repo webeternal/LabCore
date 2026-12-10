@@ -17,7 +17,8 @@ def data_browser():
             records = get_records()
 
             if not records or len(records) == 0:
-                raise ValueError("No records found!")
+                print("No records found!")
+                continue
 
             if user_action == "1":
                 print("**All Records**")
@@ -50,6 +51,7 @@ def data_browser():
 
                 if len(found_records) == 0:
                     print("0 Records Found!")
+                    continue
 
                 print(f"**{len(found_records)} records found**")
                 for index, found_record in enumerate(found_records):
